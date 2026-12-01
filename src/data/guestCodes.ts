@@ -562,7 +562,7 @@ export const guestCodes: GuestInfo[] = [
   },
   {
     code: "MARIELB2027",
-    name: "Mariel Bresh",
+    name: "Mariel Bres",
     message: "Hay momentos que se vuelven aún más especiales cuando los compartimos con quienes queremos. Nos encantaría que seas parte de este día tan importante para nosotros.",
     price: 90000
   },
