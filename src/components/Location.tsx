@@ -6,7 +6,7 @@ import upUp from "@/assets/upup.jpg";
 import { C, Paper, EngravedFrame, Overline, Flourish, TamedPhoto, OutlineLink, InViewFade } from "./shared";
 
 const MAPS = [
-  { title: "Entrada principal", note: "Para quienes llegan a pie o en taxi", coords: [-33.9120039, -60.57925339999999] as [number, number] },
+  { title: "Entrada principal", note: "Para quienes llegan a pie o en uber", coords: [-33.9120039, -60.57925339999999] as [number, number] },
   { title: "Estacionamiento", note: "Gral. Alvear 2342 · para quienes van en auto", coords: [-33.9112977, -60.5797616] as [number, number] },
 ];
 
