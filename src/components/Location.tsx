@@ -15,7 +15,7 @@ const CARTO_API_KEY = import.meta.env.VITE_CARTO_API_KEY;
 // Marcador rombo dorado
 const diamondMarker = L.divIcon({
   html: `<div style="position:relative;width:20px;height:20px;display:flex;align-items:center;justify-content:center;">
-    <div style="position:absolute;width:20px;height:20px;border-radius:50%;background:#F7F3EE;"></div>
+    <div style="position:absolute;width:20px;height:20px;border-radius:50%;background:#4B352A;box-shadow:0 1px 4px rgba(0,0,0,.4);"></div>
     <div style="position:relative;width:9px;height:9px;background:#C5A253;transform:rotate(45deg);"></div>
   </div>`,
   className: "",
@@ -83,9 +83,6 @@ const Location = () => {
         </InViewFade>
 
         <style>{`
-          .leaflet-tile-pane {
-            filter: grayscale(1) brightness(2.5) contrast(1.8);
-          }
           .leaflet-attribution-flag { display: none !important; }
           .leaflet-control-attribution {
             font-family: Inter, sans-serif;
@@ -114,7 +111,7 @@ const Location = () => {
                 zoomControl={false}
               >
                 <TileLayer
-                  url={`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`}
+                  url={`https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`}
                   attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
                 />
                 <Marker position={coords} icon={diamondMarker} />
