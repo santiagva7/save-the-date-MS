@@ -5,8 +5,10 @@ import { MapContainer, TileLayer, Marker, useMap } from "react-leaflet";
 import upUp from "@/assets/upup.jpg";
 import { C, Paper, EngravedFrame, Overline, Flourish, TamedPhoto, OutlineLink, InViewFade } from "./shared";
 
-const COORDS: [number, number] = [-33.9120039, -60.57925339999999];
-const MAPS_URL = `https://www.google.com/maps?q=${COORDS[0]},${COORDS[1]}`;
+const MAPS = [
+  { title: "Entrada principal", note: "Para quienes llegan a pie o en taxi", coords: [-33.9120039, -60.57925339999999] as [number, number] },
+  { title: "Estacionamiento", note: "Gral. Alvear 2342 · para quienes van en auto", coords: [-33.9112977, -60.5797616] as [number, number] },
+];
 
 const CARTO_API_KEY = import.meta.env.VITE_CARTO_API_KEY;
 
@@ -80,48 +82,57 @@ const Location = () => {
           <Flourish style={{ margin: "20px 0" }} />
         </InViewFade>
 
-        {/* Mapa con keyline mocha, sepia via CSS, sin card/sombra */}
-        <InViewFade delay={0.25} style={{ width: "100%" }}>
-          <div style={{
-            width: "100%",
-            border: `1px solid rgba(75,53,42,.45)`,
-            overflow: "hidden",
-          }}>
-            <style>{`
-              .leaflet-tile-pane {
-                filter: sepia(.35) saturate(.9) contrast(1.1) hue-rotate(-8deg);
-              }
-              .leaflet-attribution-flag { display: none !important; }
-              .leaflet-control-attribution {
-                font-family: Inter, sans-serif;
-                font-size: 9px;
-                color: #8B7866;
-                background: rgba(247,243,238,.75);
-              }
-              .leaflet-control-attribution a { color: #607C9A; }
-            `}</style>
-            <MapContainer
-              center={COORDS}
-              zoom={15}
-              style={{ height: 240, width: "100%" }}
-              scrollWheelZoom={false}
-              zoomControl={false}
-            >
-             <TileLayer
-  url={`https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`}
-  attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-/>
-              <Marker position={COORDS} icon={diamondMarker} />
-              <MapFixer />
-            </MapContainer>
-          </div>
-        </InViewFade>
+        <style>{`
+          .leaflet-tile-pane {
+            filter: sepia(.6) brightness(1.15) contrast(1.15);
+          }
+          .leaflet-attribution-flag { display: none !important; }
+          .leaflet-control-attribution {
+            font-family: Inter, sans-serif;
+            font-size: 9px;
+            color: #8B7866;
+            background: rgba(247,243,238,.75);
+          }
+          .leaflet-control-attribution a { color: #607C9A; }
+        `}</style>
 
-        <InViewFade delay={0.3} style={{ width: "100%", marginTop: 20}}>
-          <OutlineLink href={MAPS_URL} target="_blank" rel="noopener noreferrer" accentColor={C.ink}>
-            Cómo llegar
-          </OutlineLink>
-        </InViewFade>
+        {MAPS.map(({ title, note, coords }, i) => (
+          <InViewFade key={title} delay={0.25} style={{ width: "100%", marginTop: i ? 36 : 0 }}>
+            <p style={{ fontFamily: "Playfair Display, serif", fontStyle: "italic", fontSize: 18, color: C.ink }}>
+              {title}
+            </p>
+            <p style={{ fontFamily: "Inter, sans-serif", fontSize: 12, color: C.taupe, margin: "3px 0 12px" }}>
+              {note}
+            </p>
+            {/* Mapa con keyline mocha, sin card/sombra */}
+            <div style={{ width: "100%", border: `1px solid rgba(75,53,42,.45)`, overflow: "hidden" }}>
+              <MapContainer
+                center={coords}
+                zoom={16}
+                style={{ height: 220, width: "100%" }}
+                scrollWheelZoom={false}
+                zoomControl={false}
+              >
+                <TileLayer
+                  url={`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`}
+                  attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
+                />
+                <Marker position={coords} icon={diamondMarker} />
+                <MapFixer />
+              </MapContainer>
+            </div>
+            <div style={{ marginTop: 16 }}>
+              <OutlineLink
+                href={`https://www.google.com/maps?q=${coords[0]},${coords[1]}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                accentColor={C.ink}
+              >
+                Cómo llegar
+              </OutlineLink>
+            </div>
+          </InViewFade>
+        ))}
       </div>
     </Paper>
   );
