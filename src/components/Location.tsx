@@ -89,7 +89,7 @@ const Location = () => {
           }}>
             <style>{`
               .leaflet-tile-pane {
-                filter: sepia(.55) saturate(.75) brightness(1.03) contrast(.92) hue-rotate(-8deg);
+                filter: sepia(.35) saturate(.9) contrast(1.1) hue-rotate(-8deg);
               }
               .leaflet-attribution-flag { display: none !important; }
               .leaflet-control-attribution {
@@ -108,7 +108,7 @@ const Location = () => {
               zoomControl={false}
             >
              <TileLayer
-  url={`https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`}
+  url={`https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`}
   attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
 />
               <Marker position={COORDS} icon={diamondMarker} />
