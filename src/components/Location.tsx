@@ -84,7 +84,7 @@ const Location = () => {
 
         <style>{`
           .leaflet-tile-pane {
-            filter: sepia(.6) brightness(1.15) contrast(1.15);
+            filter: grayscale(1) brightness(2.5) contrast(1.8);
           }
           .leaflet-attribution-flag { display: none !important; }
           .leaflet-control-attribution {
